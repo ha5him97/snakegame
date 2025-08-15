@@ -49,6 +49,37 @@ h1 {
     margin-bottom: 20px;
 }
 
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.horizontal-controls {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 5px 0;
+}
+
+.direction-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    padding: 0;
+    margin: 5px;
+    background-color: #2196F3;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.direction-btn:hover {
+    background-color: #0b7dda;
+}
+
 button {
     background-color: #4CAF50;
     border: none;
@@ -101,5 +132,17 @@ button:hover {
     
     .score-container {
         flex-direction: column;
+    }
+    
+    .direction-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-controls {
+        display: none;
     }
 }

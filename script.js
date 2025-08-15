@@ -24,6 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const highScoreElement = document.getElementById('high-score');
     const startButton = document.getElementById('start-btn');
     const resetButton = document.getElementById('reset-btn');
+    const upButton = document.getElementById('up-btn');
+    const downButton = document.getElementById('down-btn');
+    const leftButton = document.getElementById('left-btn');
+    const rightButton = document.getElementById('right-btn');
     
     // Initialize high score display
     highScoreElement.textContent = highScore;
@@ -32,6 +36,21 @@ document.addEventListener('DOMContentLoaded', () => {
     startButton.addEventListener('click', startGame);
     resetButton.addEventListener('click', resetGame);
     document.addEventListener('keydown', handleKeyPress);
+    
+    // Mobile control event listeners
+    upButton.addEventListener('click', () => handleDirectionChange('up'));
+    downButton.addEventListener('click', () => handleDirectionChange('down'));
+    leftButton.addEventListener('click', () => handleDirectionChange('left'));
+    rightButton.addEventListener('click', () => handleDirectionChange('right'));
+    
+    // Touch event listeners to prevent scrolling when using mobile controls
+    [upButton, downButton, leftButton, rightButton].forEach(button => {
+        button.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const direction = e.target.id.split('-')[0];
+            handleDirectionChange(direction);
+        });
+    });
     
     // Initialize game
     function initGame() {
@@ -220,6 +239,33 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
     }
     
+    // Handle direction change (used by both keyboard and mobile controls)
+    function handleDirectionChange(newDirection) {
+        // Only change direction if it's not opposite to current direction
+        switch(newDirection) {
+            case 'up':
+                if (direction !== 'down') {
+                    nextDirection = 'up';
+                }
+                break;
+            case 'down':
+                if (direction !== 'up') {
+                    nextDirection = 'down';
+                }
+                break;
+            case 'left':
+                if (direction !== 'right') {
+                    nextDirection = 'left';
+                }
+                break;
+            case 'right':
+                if (direction !== 'left') {
+                    nextDirection = 'right';
+                }
+                break;
+        }
+    }
+    
     // Handle keyboard input
     function handleKeyPress(event) {
         // Prevent default action for arrow keys
@@ -231,27 +277,19 @@ document.addEventListener('DOMContentLoaded', () => {
         switch(event.keyCode) {
             // Up arrow
             case 38:
-                if (direction !== 'down') {
-                    nextDirection = 'up';
-                }
+                handleDirectionChange('up');
                 break;
             // Down arrow
             case 40:
-                if (direction !== 'up') {
-                    nextDirection = 'down';
-                }
+                handleDirectionChange('down');
                 break;
             // Left arrow
             case 37:
-                if (direction !== 'right') {
-                    nextDirection = 'left';
-                }
+                handleDirectionChange('left');
                 break;
             // Right arrow
             case 39:
-                if (direction !== 'left') {
-                    nextDirection = 'right';
-                }
+                handleDirectionChange('right');
                 break;
             // Space bar - start/pause game
             case 32:
